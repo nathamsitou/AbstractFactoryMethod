@@ -15,11 +15,24 @@ public class AdaptadorDeEntrada {
         this.input = input;
     }
     public Integer readInt() {
-        return Integer.parseInt(input.read());
+        while (true) {
+            try {
+                return Integer.parseInt(input.read());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Please enter a valid integer:");
+            }
+        }
     }
 
-    public Double readDouble() {
-        return Double.parseDouble(input.read());
+
+   public Double readDouble() {
+        while (true) {
+            try {
+                return Double.parseDouble(input.read());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Please enter a valid decimal:");
+            }
+        }
     }
 
     public Boolean readBoolean() {
